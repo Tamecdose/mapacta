@@ -30,7 +30,7 @@
           "Write"
         ],
         "websiteURL": "https://github.com/Tamecdose/mapacta",
-        "supportURL": "https://github.com/Tamecdose/mapacta/issues",
+        "supportURL": "https://github.com/Tamecdose/mapacta",
         "defaultPrompt": [
           "Muéstrame el mapa del proyecto adjunto y las decisiones que debo revisar.",
           "Map the attached project and show me which decisions still need confirmation.",

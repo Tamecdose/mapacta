@@ -2,9 +2,9 @@
 
 [English](README.md) · **Español**
 
-**Mapacta es un plugin gratuito para Claude y ChatGPT. Con las anotaciones que la IA deja en tu código, crea un mapa interactivo y un resumen para tu próxima conversación.** Abre el mapa en el navegador para localizar una función, recordar por qué la diseñaste así y ver qué otras partes del proyecto dependen de ella.
+**Mapacta les ayuda a ti y a tu IA a recordar cómo funciona tu código y por qué lo hiciste así.** Es un plugin gratuito para Claude y ChatGPT. Mientras escribe el código, la IA deja en él anotaciones cortas. Mapacta las convierte en un mapa que abres en el navegador y en un resumen para tu próxima conversación.
 
-Mientras escribe el código, la IA anota por separado **lo que decidiste tú** y **lo que supuso por su cuenta**. Si le pides algo que contradice una decisión anterior, Mapacta le indica que te recuerde el motivo y te pregunte antes de cambiarla. Mientras tanto, puede avanzar con el resto de tu pedido. Por ejemplo:
+Las anotaciones separan **lo que decidiste tú** de **lo que supuso la IA**. Si más adelante pides algo que contradice una decisión, Mapacta le indica a la IA que te recuerde el motivo y te pregunte antes de cambiarla. Mientras tanto, puede avanzar con el resto de tu pedido. Por ejemplo:
 
 > **Tú:** Que la app avise como máximo una vez al día, para no molestar.
 >
@@ -14,7 +14,9 @@ Mientras escribe el código, la IA anota por separado **lo que decidiste tú** y
 >
 > **Tu IA:** Elegiste un solo aviso al día para no molestar. ¿Quieres cambiarlo?
 
-![El mapa de una app de recordatorios. Está elegido el límite de avisos al día, con la decisión, su motivo, lo que falta confirmar y dónde puede notarse un cambio.](https://raw.githubusercontent.com/Tamecdose/mapacta/main/imagenes/mapa.es.png)
+![El mapa de una app del tiempo. Está elegido el límite de avisos al día, con la decisión, su motivo, lo que falta confirmar y dónde puede notarse un cambio.](https://raw.githubusercontent.com/Tamecdose/mapacta/main/imagenes/mapa.es.png)
+
+**No es un tablero de tareas.** Cada cuadro es una parte del código y cada columna es una zona del proyecto. Nada se mueve. Elige un cuadro para ver qué hace, qué decidiste sobre él y qué más puede notarse si lo cambias.
 
 ## Instalación
 
@@ -114,8 +116,6 @@ Para quitar los archivos y las anotaciones, dile a la IA «Quita Mapacta de este
 
 </details>
 
-[Informar de un problema](https://github.com/Tamecdose/mapacta/issues) · [Guía de desarrollo](https://github.com/Tamecdose/mapacta/blob/main/DESARROLLO.md) · [Licencia Apache 2.0](LICENSE)
-
-Los reportes son públicos. Evita incluir código privado o claves de acceso.
+[Guía de desarrollo](https://github.com/Tamecdose/mapacta/blob/main/DESARROLLO.md) · [Licencia Apache 2.0](LICENSE)
 
 © 2026 Autores de Mapacta. Incluye TypeScript de Microsoft, también bajo licencia Apache 2.0.

@@ -2,9 +2,9 @@
 
 **English** · [Español](README.es.md)
 
-**Mapacta is a free plugin for Claude and ChatGPT. It turns the notes your AI leaves in your code into a searchable map and a summary for your next chat.** Open the map in your browser to find a feature, review the decisions behind it, and see what a change might affect.
+**Mapacta helps you and your AI remember how your code works and why you built it that way.** It’s a free plugin for Claude and ChatGPT. While your AI writes the code, it leaves short notes in it. Mapacta turns those notes into a map you open in your browser and a summary for your next chat.
 
-As your AI writes code, it records **what you decided** separately from **what it assumed**. If a request conflicts with a past decision, Mapacta prompts the AI to explain the original reason and ask before changing it. It can still work on the rest of your request. For example:
+The notes keep **what you decided** separate from **what your AI assumed**. If you later ask for something that conflicts with a decision, Mapacta prompts the AI to remind you of your reason and ask before changing it. It can still work on the rest of your request. For example:
 
 > **You:** Send at most one notification a day, so the app doesn’t get annoying.
 >
@@ -14,7 +14,9 @@ As your AI writes code, it records **what you decided** separately from **what i
 >
 > **Your AI:** You chose one notification a day so the app wouldn’t get annoying. Do you want to change that?
 
-![The map of a reminders app. The daily notification limit is selected, with the decision, the reason, what is left to confirm and what a change may affect.](https://raw.githubusercontent.com/Tamecdose/mapacta/main/imagenes/mapa.en.png)
+![The map of a weather app. The daily notification limit is selected, with the decision, the reason, what is left to confirm and what a change may affect.](https://raw.githubusercontent.com/Tamecdose/mapacta/main/imagenes/mapa.en.png)
+
+**This isn’t a task board.** Each box is a part of the code, and each column is an area of the project. Nothing moves. Select a box to see what it does, what you decided about it and what else a change might affect.
 
 ## Install
 
@@ -114,8 +116,6 @@ To remove the project files and notes, ask your AI to “Remove Mapacta from thi
 
 </details>
 
-[Report an issue](https://github.com/Tamecdose/mapacta/issues) · [Developer guide in Spanish](https://github.com/Tamecdose/mapacta/blob/main/DESARROLLO.md) · [Apache 2.0 license](LICENSE)
-
-Issues are public. Leave out private code and credentials.
+[Developer guide in Spanish](https://github.com/Tamecdose/mapacta/blob/main/DESARROLLO.md) · [Apache 2.0 license](LICENSE)
 
 © 2026 Mapacta contributors. Includes TypeScript by Microsoft, also licensed under Apache 2.0.
