@@ -1,0 +1,14 @@
+{
+  "name": "mapacta",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lee las marcas @atlas de un proyecto y genera su mapa, su resumen y su índice",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "empaquetar": "node herramientas/empaquetar.mjs"
+  },
+  "dependencies": { "typescript": "6.0.3" },
+  "devDependencies": { "esbuild": "0.25.12" }
+}

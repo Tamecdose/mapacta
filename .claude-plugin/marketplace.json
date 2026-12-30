@@ -1,0 +1,14 @@
+{
+  "name": "mapacta",
+  "description": "Mapacta: el mapa de tu proyecto y lo que decidiste. The map of your project and what you decided.",
+  "owner": {
+    "name": "Mapacta"
+  },
+  "plugins": [
+    {
+      "name": "mapacta",
+      "source": "./plugin",
+      "description": "Un mapa de tu proyecto que separa lo que decidiste tú de lo que supuso la IA, y le pide que te pregunte antes de cambiar lo tuyo. En español y en inglés. A map of your project that separates what you decided from what the AI assumed, and tells it to ask before changing yours. In Spanish and English."
+    }
+  ]
+}

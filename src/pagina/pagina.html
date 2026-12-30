@@ -1,0 +1,86 @@
+<!-- @atlas página.armazón: el armazón de MAPACTA.html, donde va todo lo demás -->
+<!-- @atlas: dos pestañas, una por pregunta: cómo está organizado el proyecto y qué pasa si cambias algo -->
+<!-- @atlas!: lo primero es que sea fácil de usar para cualquiera -->
+<!-- @atlas: MAPACTA.html empieza en el doctype, así que estas líneas no llegan a los proyectos de nadie -->
+
+<!doctype html>
+<html lang="{{idioma}}">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="{{firma}}">
+<!-- Con el teclado del teléfono abierto, el panel sube con él en vez de quedar debajo. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<!-- Nada de fuera: ni red, ni imágenes, ni formularios, aunque un texto del proyecto lo intentara. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none';
+  style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Mapacta</title>
+<style>
+/*{{estilos}}*/
+</style>
+</head>
+<body>
+<header>
+  <div id="proyecto"></div>
+  <nav id="pestanas" aria-label="{{pestanas}}"></nav>
+  <nav id="listas" aria-label="{{listas}}"></nav>
+</header>
+<div id="marco">
+  <div id="vista">
+    <div id="barra">
+      <div id="buscador" role="search">
+        <label for="caja" class="oculto">{{buscar}}</label>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.7"/><path d="M11 11l3.2 3.2"/>
+        </svg>
+        <input id="caja" type="search" autocomplete="off" spellcheck="false" aria-keyshortcuts="/"
+          title="{{tecla}}">
+      </div>
+      <nav id="tareas" aria-label="{{tareasFrecuentes}}" data-rotulo="{{tareas}}"></nav>
+      <div id="resumen"></div>
+    </div>
+    <main id="mapa" aria-label="{{mapa}}" data-vacio="{{vacia}}">
+      <p>{{navegadorAntiguo}}</p>
+    </main>
+    <main id="conexiones" aria-label="{{conexiones}}" hidden></main>
+  </div>
+  <aside id="panel" aria-label="{{detalle}}"></aside>
+</div>
+<p id="dicho" class="oculto" role="status"></p>
+<noscript><p>{{sinJavascript}}</p></noscript>
+
+<template id="iconos">
+  <svg data-icono="mapacta" viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16 4 29 10.5 16 17 3 10.5z"/><path d="M3 15.5 16 22l13-6.5v2.6L16 24.6 3 18.1z" opacity=".65"/>
+    <path d="M3 21.5 16 28l13-6.5v2.6L16 30.6 3 24.1z" opacity=".38"/>
+  </svg>
+  <svg data-icono="decisiones" viewBox="0 0 16 16" aria-hidden="true">
+    <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/>
+  </svg>
+  <svg data-icono="dudas" viewBox="0 0 16 16" aria-hidden="true">
+    <circle cx="8" cy="8" r="6.3"/><path d="M6.2 6.4a1.9 1.9 0 1 1 2.8 1.7c-.7.4-1 .7-1 1.4M8 11.6v.1"/>
+  </svg>
+  <svg data-icono="cambios" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M13.4 6.6A5.7 5.7 0 0 0 3.3 5M2.6 9.4A5.7 5.7 0 0 0 12.7 11M3 2v3.2h3.1M13 14v-3.2H9.9"/>
+  </svg>
+  <svg data-icono="avisos" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M8 2 14.5 13.5h-13zM8 6.4v3.4M8 11.6v.1"/>
+  </svg>
+  <svg data-icono="mapa" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M2 3.5h5v4H2zM2 10h5v2.5H2zM9 3.5h5V6H9zM9 8.5h5v4H9z"/>
+  </svg>
+  <svg data-icono="conexiones" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M2 6h4v4H2zM10 2h4v4h-4zM10 10h4v4h-4zM6 8h2M8 8V4h2M8 8v4h2"/>
+  </svg>
+  <svg data-icono="copiar" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M6 6h8v8H6zM10 3.5V2H2v8h1.5"/>
+  </svg>
+</template>
+
+<script type="application/json" id="datos">{{datos}}</script>
+<script>
+'use strict';
+
+/*{{codigo}}*/
+</script>
+</body>
+</html>

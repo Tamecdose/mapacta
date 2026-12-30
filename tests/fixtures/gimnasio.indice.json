@@ -1,0 +1,440 @@
+{
+  "formato": 3,
+  "idioma": "es",
+  "revision": "8d533b085b63",
+  "proyecto": {
+    "nombre": "gimnasio",
+    "descripcion": [
+      "reservas de clases para un gimnasio de barrio"
+    ],
+    "partes": [
+      {
+        "nombre": "proyecto",
+        "tipo": "proyecto",
+        "descripcion": [
+          "reservas de clases para un gimnasio de barrio"
+        ],
+        "decisiones": [
+          "todo en español, los socios no usan otro idioma"
+        ],
+        "dudas": [],
+        "donde": "README.md:1"
+      }
+    ]
+  },
+  "zonas": [
+    {
+      "nombre": "diario",
+      "areas": [
+        "reservas",
+        "avisos"
+      ]
+    },
+    {
+      "nombre": "administración",
+      "areas": [
+        "pagos",
+        "datos"
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "nombre": "reservas",
+      "descripcion": [],
+      "decisiones": [],
+      "dudas": [],
+      "rutas": [],
+      "donde": null,
+      "seSabe": false,
+      "afecta": [],
+      "sueltos": [
+        {
+          "elemento": "cancelar",
+          "donde": "src/reservas.ts:27"
+        }
+      ],
+      "pruebas": []
+    },
+    {
+      "nombre": "avisos",
+      "descripcion": [],
+      "decisiones": [],
+      "dudas": [],
+      "rutas": [],
+      "donde": null,
+      "seSabe": true,
+      "afecta": [
+        {
+          "nombre": "reservas.reservar",
+          "paso": 1,
+          "por": []
+        },
+        {
+          "nombre": "reservas.entrada",
+          "paso": 2,
+          "por": [
+            "reservas.reservar"
+          ]
+        }
+      ],
+      "sueltos": [
+        {
+          "elemento": "pasarAEspera",
+          "donde": "src/reservas.ts:17"
+        }
+      ],
+      "pruebas": []
+    },
+    {
+      "nombre": "pagos",
+      "descripcion": [],
+      "decisiones": [
+        "no se toca sin permiso, lo revisa el contador"
+      ],
+      "dudas": [],
+      "rutas": [
+        "src/pagos"
+      ],
+      "donde": "README.md:3",
+      "seSabe": true,
+      "afecta": [],
+      "sueltos": [],
+      "pruebas": []
+    },
+    {
+      "nombre": "datos",
+      "descripcion": [],
+      "decisiones": [],
+      "dudas": [],
+      "rutas": [],
+      "donde": null,
+      "seSabe": false,
+      "afecta": [],
+      "sueltos": [],
+      "pruebas": []
+    }
+  ],
+  "tareas": [
+    {
+      "nombre": "cambiar-cupo",
+      "escrito": "tarea.cambiar-cupo",
+      "descripcion": [
+        "revisar reservas.cupo, avisos.lleno y datos/salas.json"
+      ],
+      "decisiones": [],
+      "dudas": [],
+      "lugares": [
+        {
+          "marca": "reservas.cupo"
+        },
+        {
+          "marca": "avisos.lleno"
+        },
+        {
+          "ruta": "datos/salas.json"
+        }
+      ],
+      "donde": "README.md:5"
+    }
+  ],
+  "marcas": [
+    {
+      "nombre": "reservas.cupo",
+      "area": "reservas",
+      "automatica": false,
+      "archivo": "src/ajustes.ts",
+      "linea": 3,
+      "donde": "src/ajustes.ts:2",
+      "elemento": "ajustes.cupo",
+      "tipo": "ajuste",
+      "descripcion": [],
+      "decisiones": [
+        "máximo 12 por clase, porque la sala no da para más; cambiar junto con avisos.lleno"
+      ],
+      "dudas": [],
+      "juntas": [
+        "avisos.lleno"
+      ],
+      "rutas": [],
+      "heredadas": [],
+      "huella": "dc7a92c8b12d",
+      "seSabe": true,
+      "afecta": [
+        {
+          "nombre": "reservas.reservar",
+          "paso": 1,
+          "por": []
+        },
+        {
+          "nombre": "reservas.entrada",
+          "paso": 2,
+          "por": [
+            "reservas.reservar"
+          ]
+        }
+      ],
+      "sueltos": [],
+      "pruebas": []
+    },
+    {
+      "nombre": "reservas.cancelacion",
+      "area": "reservas",
+      "automatica": false,
+      "archivo": "src/ajustes.ts",
+      "linea": 6,
+      "donde": "src/ajustes.ts:5",
+      "elemento": "ajustes.horasParaCancelar",
+      "tipo": "ajuste",
+      "descripcion": [],
+      "decisiones": [
+        "hasta una hora antes, para alcanzar a avisar a quien espera"
+      ],
+      "dudas": [],
+      "juntas": [],
+      "rutas": [],
+      "heredadas": [],
+      "huella": "9a3828ba6fcf",
+      "seSabe": true,
+      "afecta": [],
+      "sueltos": [
+        {
+          "elemento": "cancelar",
+          "donde": "src/reservas.ts:27"
+        }
+      ],
+      "pruebas": []
+    },
+    {
+      "nombre": "reservas.reservar",
+      "area": "reservas",
+      "automatica": false,
+      "archivo": "src/reservas.ts",
+      "linea": 8,
+      "donde": "src/reservas.ts:6",
+      "elemento": "reservar",
+      "tipo": "función",
+      "descripcion": [
+        "aparta un lugar o pasa a la persona a la lista de espera"
+      ],
+      "decisiones": [
+        "nadie reserva dos clases a la misma hora"
+      ],
+      "dudas": [],
+      "juntas": [],
+      "rutas": [],
+      "heredadas": [],
+      "huella": "d58b986fb784",
+      "seSabe": true,
+      "afecta": [
+        {
+          "nombre": "reservas.entrada",
+          "paso": 1,
+          "por": []
+        }
+      ],
+      "sueltos": [],
+      "pruebas": []
+    },
+    {
+      "nombre": "reservas.espera",
+      "area": "reservas",
+      "automatica": false,
+      "archivo": "src/reservas.ts",
+      "linea": 22,
+      "donde": "src/reservas.ts:21",
+      "elemento": "siguienteEnEspera",
+      "tipo": "función",
+      "descripcion": [],
+      "decisiones": [],
+      "dudas": [
+        "supuse que entra quien lleva más tiempo esperando"
+      ],
+      "juntas": [],
+      "rutas": [],
+      "heredadas": [],
+      "huella": "5a8af596e780",
+      "seSabe": true,
+      "afecta": [],
+      "sueltos": [
+        {
+          "elemento": "cancelar",
+          "donde": "src/reservas.ts:29"
+        }
+      ],
+      "pruebas": []
+    },
+    {
+      "nombre": "reservas.entrada",
+      "area": "reservas",
+      "automatica": false,
+      "archivo": "src/servidor.ts",
+      "linea": 6,
+      "donde": "src/servidor.ts:5",
+      "elemento": "app.post /api/reservas",
+      "tipo": "ruta",
+      "descripcion": [
+        "recibe la reserva que llega desde la pantalla"
+      ],
+      "decisiones": [],
+      "dudas": [],
+      "juntas": [],
+      "rutas": [],
+      "heredadas": [],
+      "huella": "fb4417fc5a76",
+      "seSabe": false,
+      "afecta": [],
+      "sueltos": [],
+      "pruebas": []
+    },
+    {
+      "nombre": "avisos.lleno",
+      "area": "avisos",
+      "automatica": false,
+      "archivo": "src/avisos.ts",
+      "linea": 4,
+      "donde": "src/avisos.ts:3",
+      "elemento": "textoLleno",
+      "tipo": "constante",
+      "descripcion": [
+        "mensaje que recibe quien no alcanzó lugar"
+      ],
+      "decisiones": [],
+      "dudas": [],
+      "juntas": [
+        "reservas.cupo"
+      ],
+      "rutas": [],
+      "heredadas": [],
+      "huella": "9d6dced97a54",
+      "seSabe": true,
+      "afecta": [
+        {
+          "nombre": "reservas.reservar",
+          "paso": 1,
+          "por": []
+        },
+        {
+          "nombre": "reservas.entrada",
+          "paso": 2,
+          "por": [
+            "reservas.reservar"
+          ]
+        }
+      ],
+      "sueltos": [
+        {
+          "elemento": "pasarAEspera",
+          "donde": "src/reservas.ts:17"
+        }
+      ],
+      "pruebas": []
+    },
+    {
+      "nombre": "avisos.enviar",
+      "area": "avisos",
+      "automatica": false,
+      "archivo": "src/avisos.ts",
+      "linea": 7,
+      "donde": "src/avisos.ts:6",
+      "elemento": "enviar",
+      "tipo": "función",
+      "descripcion": [
+        "manda un mensaje a un socio"
+      ],
+      "decisiones": [],
+      "dudas": [],
+      "juntas": [],
+      "rutas": [],
+      "heredadas": [],
+      "huella": "2f01dd1e86c4",
+      "seSabe": true,
+      "afecta": [
+        {
+          "nombre": "avisos.recordatorio",
+          "paso": 1,
+          "por": []
+        },
+        {
+          "nombre": "reservas.reservar",
+          "paso": 1,
+          "por": []
+        },
+        {
+          "nombre": "reservas.entrada",
+          "paso": 2,
+          "por": [
+            "reservas.reservar"
+          ]
+        }
+      ],
+      "sueltos": [
+        {
+          "elemento": "pasarAEspera",
+          "donde": "src/reservas.ts:17"
+        }
+      ],
+      "pruebas": []
+    },
+    {
+      "nombre": "avisos.recordatorio",
+      "area": "avisos",
+      "automatica": false,
+      "archivo": "src/avisos.ts",
+      "linea": 12,
+      "donde": "src/avisos.ts:11",
+      "elemento": "cron.schedule()",
+      "tipo": "tarea programada",
+      "descripcion": [],
+      "decisiones": [
+        "sale a las 20:00, antes nadie lo leía"
+      ],
+      "dudas": [],
+      "juntas": [],
+      "rutas": [],
+      "heredadas": [],
+      "huella": "987cc30616e1",
+      "seSabe": true,
+      "afecta": [],
+      "sueltos": [],
+      "pruebas": []
+    },
+    {
+      "nombre": "datos.salas",
+      "area": "datos",
+      "automatica": false,
+      "archivo": "datos/salas.json",
+      "linea": null,
+      "donde": "README.md:4",
+      "elemento": null,
+      "tipo": "archivo",
+      "descripcion": [
+        "las salas y cuánta gente cabe en cada una"
+      ],
+      "decisiones": [],
+      "dudas": [],
+      "juntas": [],
+      "rutas": [
+        "datos/salas.json"
+      ],
+      "heredadas": [],
+      "huella": "f7d1bdc3d27b",
+      "seSabe": false,
+      "afecta": [],
+      "sueltos": [],
+      "pruebas": []
+    }
+  ],
+  "protegidas": [
+    {
+      "de": "pagos",
+      "decision": "no se toca sin permiso, lo revisa el contador",
+      "rutas": [
+        "src/pagos"
+      ]
+    }
+  ],
+  "cambios": [],
+  "avisos": [],
+  "sinAnalizar": []
+}

@@ -1,0 +1,11 @@
+{
+  "name": "mapacta",
+  "displayName": "Mapacta",
+  "version": "0.1.0",
+  "description": "Un mapa de tu proyecto que separa lo que decidiste tú de lo que supuso la IA, y le pide que te pregunte antes de cambiar lo tuyo. En español y en inglés. A map of your project that separates what you decided from what the AI assumed, and tells it to ask before changing yours. In Spanish and English.",
+  "author": { "name": "Mapacta" },
+  "homepage": "https://github.com/Tamecdose/mapacta",
+  "repository": "https://github.com/Tamecdose/mapacta",
+  "license": "Apache-2.0",
+  "keywords": ["mapa", "decisiones", "documentación", "map", "decisions", "documentation"]
+}

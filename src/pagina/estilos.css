@@ -1,0 +1,361 @@
+/* @atlas página.estilos: cómo se ve MAPACTA.html: los colores, los tamaños y el sitio de cada cosa */
+/* @atlas: el acento es para lo elegido, donde se nota y lo que espera respuesta */
+
+/* ── Colores ── */
+
+:root {
+  color-scheme: light dark;
+  --lienzo: #f6f8f9;
+  --papel: #ffffff;
+  --tinta: #192631;
+  --tenue: #586b79;
+  --linea: #e2e8eb;
+  --borde: #d3dde2;
+  --acento: #08776e;
+  --lleno: #086b64;
+  --suave: #e6f5f0;
+  --hilo: #a4b7bf;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lienzo: #10191f;
+    --papel: #16212a;
+    --tinta: #e8f0f3;
+    --tenue: #b4c4cc;
+    --linea: #293942;
+    --borde: #354a56;
+    --acento: #65dacc;
+    --lleno: #125e5a;
+    --suave: #1e403e;
+    --hilo: #58717c;
+  }
+}
+
+/* Los ocho colores de los temas, cada uno en claro y en oscuro. */
+.tono0 { --claro: #316abe; --oscuro: #90bcff; }
+.tono1 { --claro: #7d4cc0; --oscuro: #c7a1fa; }
+.tono2 { --claro: #9a5b0d; --oscuro: #ffca7d; }
+.tono3 { --claro: #ae3a63; --oscuro: #f7a3bf; }
+.tono4 { --claro: #506982; --oscuro: #a8c5df; }
+.tono5 { --claro: #5b7420; --oscuro: #c3d886; }
+.tono6 { --claro: #b0452e; --oscuro: #ffa88f; }
+.tono7 { --claro: #0e6d8b; --oscuro: #7fd3ee; }
+.tema, .sello { --tono: var(--claro); }
+@media (prefers-color-scheme: dark) { .tema, .sello { --tono: var(--oscuro); } }
+
+/* ── Base ── */
+
+*, ::before { box-sizing: border-box; }
+
+/* La letra de Windows es más pequeña a igual tamaño: con el ajuste, todas se ven igual de grandes. */
+body { margin: 0; background: var(--papel); color: var(--tinta); overflow-wrap: anywhere;
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size-adjust: .54; }
+h1, h2, h3, p, ul, ol, pre { margin: 0; padding: 0; }
+h1, h2, h3, strong { font-weight: 650; letter-spacing: -.015em; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+#panel a:not(.boton) { text-decoration: underline; }
+svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+/* Los textos ajenos pueden traer signos que invierten la lectura: que no pasen al texto de al lado. */
+a, span { unicode-bidi: isolate; }
+
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tenue, .frase, .cuantos { color: var(--tenue); }
+/* En el dibujo crece con lo demás si hay aire. */
+.frase { font-size: calc(12.5px + var(--mas, 0px)); }
+.cuantos { font-size: 12px; font-weight: 400; letter-spacing: 0; }
+.ruta, .fuera .lugar { font: 12.5px/1.5 ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; }
+.senal { margin-left: 5px; color: var(--tenue); vertical-align: -2px; }
+.senal:has([data-icono="dudas"], [data-icono="avisos"]) { color: var(--acento); }
+
+/* Lo que no cabe se recorta, en una línea o en las que diga --renglones. Un lugar está entero en el panel. */
+.volver .nombre, .tema .frase { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+h1 + p, .lugar .frase { display: -webkit-box; overflow: hidden; line-height: 1.35;
+  -webkit-box-orient: vertical; -webkit-line-clamp: var(--renglones); }
+
+/* La inicial de un tema, en su color. */
+.sello { display: inline-grid; flex: none; place-items: center; width: 20px; height: 20px;
+  border-radius: 6px; background: color-mix(in srgb, var(--tono) 22%, var(--papel));
+  color: color-mix(in srgb, var(--tono) 72%, var(--tinta)); font-size: 11px; font-weight: 700;
+  line-height: 1; }
+
+/* Un número redondo: cuánto espera una respuesta, o el orden de los lugares de una tarea. */
+.numero, .pasos > li::before { flex: none; min-width: 20px; padding: 0 6px; border-radius: 10px;
+  background: var(--lleno); color: white; font-size: 12px; font-weight: 600;
+  line-height: 20px; text-align: center; }
+
+.boton { display: inline-flex; flex: none; align-items: center; gap: 7px;
+  padding: 7px 12px; border: 1px solid var(--borde); border-radius: 8px; background: var(--papel);
+  color: inherit; font: inherit; font-size: 13px; font-weight: 550; cursor: pointer; }
+.boton:hover { border-color: var(--acento); color: var(--acento); }
+/* El paso de una pestaña a la otra ocupa todo el ancho. */
+.seguir { justify-self: stretch; justify-content: space-between; padding: 9px 12px; }
+.seguir::after { content: "→"; }
+
+/* ── Arriba: el proyecto, las pestañas y las listas ── */
+
+header { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0 24px;
+  min-height: 62px; padding: 0 24px; border-bottom: 1px solid var(--linea); }
+#proyecto { display: flex; align-items: center; gap: 11px; min-width: 0; }
+#proyecto > svg { width: 32px; height: 32px; fill: var(--acento); stroke: none; }
+#proyecto > div { min-width: 0; }
+h1 { font-size: 17px; line-height: 1.25; }
+h1 + p { --renglones: 1; font-size: 12.5px; }
+#pestanas { display: flex; align-self: stretch; gap: 6px; }
+#pestanas a { display: flex; align-items: center; gap: 8px; padding: 0 14px;
+  border-bottom: 3px solid transparent; color: var(--tenue); font-weight: 550; }
+#pestanas a:hover { color: var(--acento); }
+#pestanas a[aria-current] { border-color: var(--acento); color: var(--acento); }
+#listas, #tareas { display: flex; flex-wrap: wrap; gap: 6px; }
+#listas a, #tareas a { display: flex; align-items: center; gap: 6px; padding: 5px 8px;
+  border: 1px solid transparent; border-radius: 8px; font-size: 13px; }
+#listas svg { color: var(--tenue); }
+#tareas::before { content: attr(data-rotulo); align-self: center; margin-right: 2px; color: var(--tenue);
+  font-size: 13px; }
+#tareas a { padding-inline: 10px; border-color: var(--linea); }
+#listas a:hover, #tareas a:hover { border-color: var(--acento); }
+#listas a[aria-current], #tareas a[aria-current] { border-color: var(--acento); background: var(--suave);
+  color: var(--acento); }
+
+/* ── El buscador y, debajo, las tareas o la respuesta ── */
+
+#barra { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 24px 12px;
+  border-bottom: 1px solid var(--linea); }
+#buscador { position: relative; }
+#buscador svg { position: absolute; top: 14px; left: 14px; color: var(--tenue); pointer-events: none; }
+#caja { width: 100%; padding: 10px 14px 10px 38px; border: 1px solid var(--borde); border-radius: 9px;
+  background: var(--papel); color: inherit; font: inherit; font-size: 15px; }
+#caja::placeholder { color: var(--tenue); }
+#caja:placeholder-shown { text-overflow: ellipsis; }
+#caja::-webkit-search-cancel-button { filter: grayscale(1); }
+[data-ver="mapa"] #resumen, [data-ver="conexiones"] #tareas, #tareas:empty { display: none; }
+#resumen { display: flex; align-items: center; gap: 8px 20px; min-height: 34px; }
+#resumen p { flex: 1; font-size: 15px; }
+.volver { flex: 0 1 auto; max-width: min(100%, 220px); }
+.volver::before { content: "←"; }
+
+/* ── Un tema: una tarjeta con su franja de color y sus lugares. Es igual en las dos pestañas ── */
+
+main { background: var(--lienzo) radial-gradient(var(--linea) 1px, transparent 1px) 0 0 / 22px 22px; }
+/* El aire lo elige el programa: el mayor con el que todo cabe. Lo primero es lo normal. */
+main { --dentro: 6px; --esquina: 13px; --titulo: 4px; --fila: 5px; --renglones: 3; --mas: 0px; }
+:where(#mapa) { --hueco: 14px; }
+:where(#conexiones) { --hueco: 12px; }
+[data-aire~="amplio"] { --dentro: 9px; --esquina: 15px; --titulo: 6px; --fila: 7px; --hueco: 18px;
+  --mas: 1px; }
+[data-aire~="apretado"] { --fila: 3px; --hueco: 10px; --renglones: 2; }
+[data-aire~="muy"] { --fila: 2px; --renglones: 1; }
+[data-aire~="juntos"] { --dentro: 3px; --esquina: 10px; --hueco: 6px; }
+[data-aire~="renglones"] { --dentro: 2px; --esquina: 9px; --hueco: 5px; }
+
+.columna { min-width: 0; }
+.bloque { container-type: inline-size; padding: var(--dentro); border: 1px solid var(--borde);
+  border-radius: var(--esquina); background: var(--papel); box-shadow: 0 1px 3px #1926310f; }
+.bloque h2 { font-size: 15px; }
+.bloque h2 > span { display: block; padding: 3px 9px; }
+/* Un nombre se corta entre palabras, no por cualquier letra. */
+.nombre { max-width: 100%; overflow-wrap: break-word; }
+/* Si el número no cabe al lado del nombre, baja a la línea siguiente. */
+.tema { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 9px;
+  padding: var(--titulo) 8px; border-radius: 8px; color: var(--tono); font-weight: 650;
+  font-size: calc(13.5px + var(--mas)); }
+.tema .cuantos { margin-left: auto; white-space: nowrap; }
+.bloque .tema { background: color-mix(in srgb, var(--tono) 10%, var(--papel)); }
+.bloque .tema .sello { width: auto; background: none; font-size: 13px; }
+/* La inicial, el nombre con sus signos, el número y, debajo, la frase. */
+.lugar { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; margin-top: 3px;
+  padding: var(--fila) 9px; border-radius: 8px; font-size: calc(14px + var(--mas)); line-height: 1.4; }
+.lugar .nombre { grid-column: 2; font-weight: 600; letter-spacing: -.01em; }
+.lugar .sello { margin-right: 7px; }
+.lugar .cuantos { align-self: center; margin-left: 6px; }
+@container (max-width: 176px) { .lugar .cuantos, #conexiones .tema .cuantos { display: none; } }
+
+main a:hover:where(:not([aria-current])) { box-shadow: inset 0 0 0 1px var(--borde); }
+main .bloque .encendida { background: var(--suave); }
+main [aria-current] { box-shadow: inset 0 0 0 1.5px var(--acento); color: var(--acento); }
+.con-eleccion .bloque:not(.abierto) .lugar:not(.encendida) .nombre { color: var(--tenue); }
+
+/* ── Mapa: todos los temas, en columnas ── */
+
+#mapa { display: flex; gap: 16px; }
+#mapa:empty::before { content: attr(data-vacio); }
+#mapa .columna { display: grid; flex: 1 1 0; align-content: start; gap: var(--hueco); padding-bottom: 18px; }
+.lugar .frase { grid-column: 1 / -1; }
+.lugar .entera { display: none; }
+/* La insignia flota en su esquina, sin pisar lo de encima: no cambia el tamaño de la fila. */
+main .numero { position: absolute; top: -3px; right: -5px; }
+main .numero ~ .cuantos { visibility: hidden; }
+/* Lo que se abre lleva el mismo verde que el punto de partida de «Conexiones». */
+#mapa [aria-current] { background: var(--lleno); box-shadow: none; color: white; }
+#mapa [aria-current] > :not(.numero, .sello), #mapa [aria-current] .senal { color: inherit; }
+[data-aire~="muy"] .lugar { margin-top: 0; }
+[data-aire~="muy"] .lugar .frase { line-height: 1.25; }
+
+/* ── Conexiones: una columna por paso, y las líneas en medio. El verde suave es donde se nota ── */
+
+#conexiones { position: relative; display: grid; grid-auto-flow: column; justify-content: center;
+  grid-auto-columns: minmax(140px, 290px); align-content: start;
+  grid-auto-rows: minmax(min(100%, 480px), auto); gap: 0 clamp(32px, calc(18% / var(--huecos)), 96px); }
+#conexiones > svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible;
+  stroke: var(--hilo); pointer-events: none; }
+#conexiones > svg .se-nota { stroke: color-mix(in srgb, var(--acento) 50%, var(--lienzo)); }
+#conexiones > svg .encendida { stroke: var(--acento); stroke-width: 2.4; }
+#conexiones .columna { position: relative; display: flex; flex-direction: column; }
+#conexiones h2 { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 24px;
+  color: var(--tenue); font-size: 13px; font-weight: 600; }
+#conexiones h2 .cuantos { min-width: 22px; padding: 0 6px; border: 1px solid var(--borde); border-radius: 7px;
+  background: var(--papel); color: var(--tinta); font-weight: 600; line-height: 20px; text-align: center; }
+#conexiones .partida h2 { color: var(--acento); }
+.bloques { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: var(--hueco);
+  padding: 14px 0; }
+.se-nota .bloque { border-color: color-mix(in srgb, var(--acento) 32%, var(--papel)); }
+.faltan { display: block; padding: 3px 9px; border-radius: 8px; color: var(--tenue); font-size: 12.5px; }
+.faltan[aria-current], .fuera .lugar[aria-current] { box-shadow: none; }
+.bloque.fuera { border: 1px dashed var(--borde); background: var(--lienzo); box-shadow: none; }
+.fuera .tema { background: none; color: var(--tenue); }
+.fuera .tema .nombre { flex: 1; }
+.fuera .lugar { color: var(--tenue); }
+/* Cuando no caben en filas, los lugares van seguidos debajo del tema; y si tampoco, solo el tema. */
+.tema .frase { flex-basis: 100%; color: var(--tinta); }
+[data-aire~="juntos"] .bloques, [data-aire~="renglones"] .bloques { padding: 6px 0; }
+[data-aire~="renglones"] .tema .frase { display: none; }
+[data-aire~="desde-arriba"] .bloques { justify-content: flex-start; }
+
+.origen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; padding: 16px 18px;
+  border-radius: 16px; background: var(--lleno);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 12%, transparent), 0 10px 26px #0b4f4a2e;
+  color: white; }
+.origen:hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 25%, transparent); }
+.origen .tema { padding: 0; color: inherit; font-size: 13px; font-weight: 400; }
+.origen .sello { background: #ffffff1f; color: inherit; }
+.origen strong { font-size: 19px; line-height: 1.25; overflow-wrap: break-word; }
+.origen .frase, .origen .senal { color: inherit; }
+.origen .frase { font-size: 13px; opacity: .92; }
+[data-aire~="amplio"] .origen { padding: 24px; }
+[data-aire~="amplio"] .origen strong { font-size: 23px; }
+
+/* ── El panel: el único sitio donde está el detalle ── */
+
+#panel { padding: 0 22px 22px; background: var(--papel); }
+#panel > p + p:not(.apartado), #panel > .entradas { margin-top: 8px; }
+.cabecera { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between;
+  align-items: baseline; gap: 16px; margin: 0 -22px; padding: 20px 22px 8px; background: var(--papel); }
+.cabecera h2 { line-height: 1.25; }
+.cabecera a { flex: none; margin: -8px; padding: 8px; font-size: 13px; }
+.apartado { position: relative; display: grid; justify-items: start; gap: 7px; margin-top: 18px;
+  padding-top: 14px; border-top: 1px solid var(--linea); }
+.apartado > * { max-width: 100%; }
+.apartado > h3 { display: flex; align-items: center; gap: 7px; font-size: 14px; }
+.apartado > h3 svg { color: var(--tenue); }
+.apartado > ul, .apartado > ol { justify-self: stretch; }
+.ver-todas { position: absolute; top: 6px; right: 0; padding: 8px 0 8px 24px; font-size: 13px; }
+.entradas > li { padding: 8px 0; }
+.entradas > li + li { border-top: 1px solid var(--linea); }
+.entradas > li > p + p { margin-top: 5px; }
+.resultado { font-weight: 600; }
+/* El tema va a la derecha en todas las listas: junto al nombre se leería «Cambiar Cambios». */
+.entradas > li > .tenue, .entradas > li > span > .tenue { float: right; margin-left: 10px; }
+
+/* Algo que se abre ahí mismo. Cerrado, un título y una frase; abierto, el detalle entero. */
+.entrada > summary { position: relative; display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 1px 10px; padding-left: 16px; cursor: pointer; list-style: none; }
+.entrada > summary::-webkit-details-marker { display: none; }
+.entrada > summary::before { content: ""; position: absolute; top: 7px; left: 1px; width: 7px; height: 7px;
+  border: solid var(--tenue); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+.entrada[open] > summary::before { top: 5px; transform: rotate(45deg); }
+.entrada > summary > strong { flex: 1 1 50%; }
+.entrada > summary > :is(.frase, .cuidado) { flex-basis: 100%; }
+.entrada[open] > summary > :is(.frase, .cuidado) { display: none; }
+.entrada > :not(summary) { margin: 6px 0 0 16px; }
+.entrada > .apartado { margin-top: 12px; padding-top: 10px; }
+
+/* Lo decidido sobre un lugar de una tarea: se lee sin abrir nada. */
+.cuidado { margin-top: 5px; padding: 6px 10px; border-radius: 8px; background: var(--suave);
+  font-size: 13px; }
+.cuidado > span { display: block; }
+
+.pasos { counter-reset: paso; }
+.pasos > li { position: relative; padding-left: 28px; counter-increment: paso; }
+.pasos > li::before { content: counter(paso); position: absolute; top: 9px; left: 0; }
+.pasos .entradas > li:first-child { padding-top: 0; }
+.pasos .entradas > li:last-child { padding-bottom: 0; }
+
+/* Todo el resultado se puede pulsar, no solo su nombre. */
+#panel li:has(> .resultado) { position: relative; }
+.resultado::after { content: ""; position: absolute; inset: 0; }
+
+.para-copiar { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 6px 6px 6px 12px; border-radius: 8px; background: var(--suave); }
+
+/* ── En una pantalla ancha todo está a la vista: si algo no cabe, se baja solo en su lado ── */
+
+@media screen and (min-width: 1100px) {
+  body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+  #marco { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) clamp(310px, 26vw, 390px);
+    min-height: 0; }
+  #vista { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  main { flex: 1; min-height: 0; padding: 18px 24px 0; overflow: auto; }
+  #panel { overflow: auto; border-left: 1px solid var(--linea); }
+  /* Si cabe, no se corta ninguna frase y salen los nombres de todos los lugares. */
+  [data-aire~="entero"] .frase { display: block; }
+  [data-aire~="entero"] .entera + .frase { display: none; }
+}
+
+/* ── En una estrecha, todo va de arriba abajo, y el panel sube desde abajo al abrir algo ── */
+
+@media (max-width: 1099.98px), print {
+  header { grid-template-columns: minmax(0, 1fr); padding: 14px 16px 0; }
+  #listas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 12px; }
+  h1 + p { --renglones: 2; }
+  #pestanas { order: 1; height: 46px; margin-top: 6px; }
+  #pestanas a { flex: 1; justify-content: center; }
+  /* Con letra más pequeña, el iPhone amplía la página al tocar la caja. */
+  #caja { font-size: 16px; }
+  #barra { padding: 14px 16px 12px; }
+  #resumen { flex-wrap: wrap; }
+  #resumen p { flex-basis: 100%; }
+  main { padding: 16px 16px 24px; }
+  #panel { border-top: 1px solid var(--linea); }
+  .con-panel { padding-bottom: 58vh; }
+  .con-panel #panel { position: fixed; inset: auto 0 0; z-index: 2; max-height: 54vh; overflow: auto;
+    overscroll-behavior: contain; border-top: 2px solid var(--acento); }
+  /* Lo elegido queda con sitio debajo: así se ve lo que tiene alrededor. */
+  .con-panel #vista :is(a, button) { scroll-margin: 16px 0 60vh; }
+
+  /* Cada paso cuelga del anterior, sin líneas: lo que ellas dirían deja de estar oculto. */
+  #conexiones { display: flex; flex-direction: column; gap: 0; }
+  #conexiones > svg { display: none; }
+  #conexiones .columna { margin-left: 14px; padding: 14px 0 0 18px; border-left: 2px solid var(--borde); }
+  #conexiones .partida { margin-left: 0; padding: 0; border: 0; }
+  #conexiones h2 { justify-content: flex-start; }
+  .bloques { gap: 8px; padding: 8px 0 0; }
+  #conexiones .lugar { padding-block: 10px; }
+  .por { all: unset; color: var(--tenue); font-size: 12.5px; font-weight: 400; }
+}
+
+/* ── Con el dedo, todo lo que se pulsa es más alto ── */
+
+@media (pointer: coarse) {
+  .tema[href], .lugar[href], .faltan, .boton, #listas a, #tareas a { min-height: 40px; }
+  .lugar[href], .faltan { padding-block: 9px; }
+}
+
+/* ── Con los colores del sistema no hay fondos: lo elegido y lo encendido llevan borde ── */
+
+@media (forced-colors: active) {
+  main .encendida { outline: 1px dashed; }
+  [aria-current] { outline: 3px solid; }
+  #pestanas a:not([aria-current]) { border-color: Canvas; }
+}
+
+/* ── En papel, el panel va detrás del mapa ── */
+
+@media print {
+  .con-panel { padding-bottom: 0; }
+  .con-panel #panel { position: static; max-height: none; }
+}
