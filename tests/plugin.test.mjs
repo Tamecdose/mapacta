@@ -35,7 +35,7 @@ function proyectoConMapa(t, archivos = HUERTA) {
 
 test('plugin/ está al día: si falla, falta «npm run empaquetar»', () => {
   const archivos = ['SKILL.md', 'scripts/mapacta.cjs'].map((ruta) => `plugin/skills/mapacta/${ruta}`);
-  for (const ruta of [...archivos, 'plugin/README.md', 'plugin/README.en.md', 'plugin/LICENSE']) {
+  for (const ruta of [...archivos, 'plugin/README.md', 'plugin/README.es.md', 'plugin/LICENSE']) {
     assert.ok(leer(nuevo, ruta) === leer(RAIZ, ruta), ruta);
   }
   const [ficha, paquete] = ['plugin/.claude-plugin/plugin.json', 'package.json'].map((ruta) => (

@@ -28,7 +28,7 @@ async function empaquetar(destino = RAIZ) {
   const skill = join(destino, SKILL);
   await crearPrograma(join(skill, 'scripts/mapacta.cjs'));
   writeFileSync(join(skill, 'SKILL.md'), instrucciones());
-  for (const archivo of ['README.md', 'README.en.md', 'LICENSE']) {
+  for (const archivo of ['README.md', 'README.es.md', 'LICENSE']) {
     copyFileSync(join(RAIZ, archivo), join(destino, 'plugin', archivo));
   }
   mkdirSync(join(destino, 'dist'), { recursive: true });

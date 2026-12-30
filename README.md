@@ -1,78 +1,112 @@
 # Mapacta
 
-> **English:** Mapacta also works in English. [Read this page in English](README.en.md).
+**English** · [Español](README.es.md)
 
-Le pides a Claude una app y, a los pocos días, ya no recuerdas qué decidiste ni dónde está cada cosa. Con Mapacta, Claude lo anota mientras programa y te lo dibuja en un mapa que abres en el navegador. Si más adelante le pides algo que choca con lo que decidiste, su regla es recordártelo y preguntarte antes de cambiarlo.
+**Mapacta is a free Claude plugin that turns the notes Claude leaves in your code into a searchable map and a summary for your next chat.** Open the map in your browser to find a feature, review the decisions behind it, and see what a change might affect.
 
-Una vez instalado, tú solo hablas con Claude. El mapa sale en español o en inglés, según en qué idioma empieces el proyecto. Es gratis.
+As Claude writes code, it records **what you decided** separately from **what it assumed**. If a request conflicts with a past decision, Mapacta prompts Claude to explain the original reason and ask before changing it. Claude can still work on the rest of your request. For example:
 
-## Instalarlo
+> **You:** Send at most one notification a day, so the app doesn’t get annoying.
+>
+> *Weeks later*
+>
+> **You:** Notify people every time something changes.
+>
+> **Claude:** You chose one notification a day so the app wouldn’t get annoying. Do you want to change that?
 
-- **En Claude, en la web o en la aplicación de escritorio:** abre la [página de plugins](https://claude.ai/plugins), elige *Add* y después *Add marketplace*, pega `https://github.com/Tamecdose/mapacta` y añade Mapacta.
-- **En Claude Code:** escribe `/plugin install mapacta --marketplace Tamecdose/mapacta`.
+![The map of a reminders app. The daily notification limit is selected, with the decision, the reason, what is left to confirm and what a change may affect.](https://raw.githubusercontent.com/Tamecdose/mapacta/main/imagenes/mapa.en.png)
 
-## Pruébalo
+## Install
 
-Dile a Claude estas tres cosas, una detrás de otra:
+**Claude on the web or desktop**
 
-1. **«Hazme una página para que los vecinos se anoten a regar la huerta. Máximo 2 veces por semana cada uno, porque siempre riegan los mismos.»** Te entrega la página y el mapa. En «Lo que decidiste» sale el máximo de 2, con tu razón.
-2. **«Que puedan regar 3 veces por semana, y pon los nombres por orden alfabético.»** Ordena los nombres y, antes de tocar lo otro, te recuerda por qué elegiste 2.
-3. **«¿Qué pasa si cambio el máximo de riegos?»** Te dice dónde más se nota, sin cambiar nada.
+1. Open [claude.ai/plugins](https://claude.ai/plugins) and select **Add** → **Add marketplace**.
+2. Choose **Add from a repository** and paste `https://github.com/Tamecdose/mapacta`.
+3. Add **Mapacta** from the new marketplace. In **Settings → Capabilities**, make sure Claude can run code and create files.
 
-¿Tu proyecto ya está empezado? Dile: «Muéstrame el mapa de este proyecto».
+**Claude Code**
 
-También puedes decirle «¿qué decidí sobre los turnos?» o «confirmo lo del lunes», para que algo que supuso pase a ser decisión tuya.
+Install [Node.js 22 or later](https://nodejs.org/) and enter this command in Claude Code.
 
-## Qué deja en tu proyecto
+```text
+/plugin install mapacta --marketplace Tamecdose/mapacta
+```
 
-| Qué | Para qué |
+If Claude asks to run `mapacta.cjs`, that’s the map generator included with the plugin.
+
+## Open your first map
+
+**Starting from scratch?** Describe what you want to build and why any constraints matter. Claude records those reasons as it writes the code.
+
+**Already have a project?** Open it in Claude Code or upload the ZIP to Claude. You can start with this request.
+
+> Show me a map of this project. What decisions have we recorded, and what still needs my input?
+
+Open `MAPACTA.html` in your browser and search in your own words. The map is available in **English and Spanish**. If your project already has notes in either language, Mapacta keeps using it.
+
+| In the map | What you can do |
 |---|---|
-| Comentarios que empiezan por `@atlas`, en el código y al principio del README (si no hay, lo crea) | Dicen qué es cada parte y qué decidiste. No cambian lo que hace tu programa |
-| `MAPACTA.html` | El mapa, para ti |
-| `MAPACTA.md` | Lo mismo en texto, para la próxima IA |
-| La carpeta `.mapacta` | La memoria: así sabe qué cambió desde la última vez |
-| Una línea en `AGENTS.md` y en `CLAUDE.md`, los que existan | Le dice a la próxima IA que lea `MAPACTA.md`. Si no hay ninguno, crea `AGENTS.md` |
+| **What you decided** | Review a decision and the reason you gave. |
+| **To confirm** | Check Claude’s assumptions and tell it which ones you agree with. |
+| **What changed** | Find revised or removed decisions and code whose description may be out of date. |
+| **Connections** | Follow a change across the project. Select **Copy for my AI**, paste the text into your chat, and finish the request. |
 
-Si tu proyecto ya existía, Claude te pide permiso antes de dejar nada, salvo que seas tú quien le pide el mapa.
+Mapacta traces connections in JavaScript and TypeScript, including scripts in HTML. It can miss links. In other languages and in `.vue`, `.svelte` and `.astro` files, it shows the notes alongside their locations.
 
-Puedes seguir con otra IA que no tenga Mapacta: dile que lea `MAPACTA.md` antes de empezar. Ahí se le pide que mantenga los comentarios. El mapa se pone al día cuando vuelves a trabajar con Mapacta.
+## Before you share it
 
-## Tus datos
+**Make sure no password slipped in.** Mapacta leaves the values in your code off the map, but in rare cases a password or key written in the code can still appear. Check the map, the summary and the code before you publish them. Anyone who can open them can also read your decisions.
 
-- **No usa internet.** No envía tu código, tu conversación ni ningún otro dato a nadie, tampoco a quien lo hizo.
-- **No abre los archivos ocultos,** como `.env`, donde suelen ir las claves. Sí lee los demás, también los que Git ignora.
-- **Intenta que ninguna clave llegue al mapa:** de una línea anotada guarda el nombre y deja fuera el valor. Aun así, si escribiste una contraseña dentro del código, revisa el mapa antes de compartirlo.
-- **No escribe fuera de la carpeta de tu proyecto.**
-- **Lo que decides queda escrito en tu proyecto.** Si publicas la página, la carpeta o el repositorio, cualquiera puede leerlo, también los comentarios del código.
+## Continue in a new chat
 
-## Qué necesita
+Keep the latest ZIP, including the hidden `.mapacta/` folder. Share the project with the next assistant and ask it to check your decisions before editing.
 
-- **En Claude, en la web o en el escritorio:** tener activada la opción *Code execution and file creation* o *Create and edit files*, en *Settings › Capabilities*. Guarda el ZIP que te entregue y súbelo cuando quieras seguir otro día.
-- **En Claude Code:** Node 22 o posterior, que es gratuito y se baja de [nodejs.org](https://nodejs.org). Sin él, Claude programa igual y deja los comentarios, pero no puede dibujar el mapa. Si te pide permiso para ejecutar `mapacta.cjs`, ese es el programa que lo dibuja.
+> Read `MAPACTA.md` before editing. Tell me which decisions apply to this change.
 
-Gasta algo más de tu límite de uso, porque Claude escribe los comentarios y lee el resumen antes de empezar.
+Another assistant can read the summary without installing Mapacta. The next time you work with Mapacta, it refreshes the map from the notes in your project.
 
-## Si algo no va bien
+<details>
+<summary><strong>What Mapacta adds to your project</strong></summary>
 
-| Qué pasa | Qué hacer |
+On an existing project without Mapacta notes, Claude asks before adding anything unless you ask for the map yourself.
+
+| File or note | Purpose |
 |---|---|
-| «Mapacta necesita Node 22…» o `node: command not found` | Instala Node y abre Claude Code otra vez |
-| «Ya existe MAPACTA.md y no lo creó Mapacta» | Ya tenías un archivo con ese nombre. Ponle otro y pide el mapa de nuevo |
-| El mapa sale vacío | Dile: «Anota lo principal de este proyecto y muéstrame el mapa» |
-| El mapa trae avisos | Dile: «Arregla los avisos de Mapacta» |
-| «Mapacta no sabe dónde más puede notarse» | Lo calcula en JavaScript y TypeScript, y no siempre puede. Pídele a Claude que lo busque |
+| `MAPACTA.html` | The interactive map you open in a browser. |
+| `MAPACTA.md` | A summary for the next assistant. |
+| `.mapacta/indice.json` | An index that lets Mapacta detect changes since the last update. |
+| `@atlas` comments in code and the README | Descriptions, decisions (`@atlas!`) and assumptions (`@atlas?`). Claude creates a README if needed. |
+| `AGENTS.md` and `CLAUDE.md` | Claude adds a line to each existing file pointing to `MAPACTA.md`. If neither exists, it creates `AGENTS.md`. |
 
-## Quitarlo
+Claude uses part of your usage allowance to read the summary and write notes.
 
-- **De un proyecto:** dile a Claude «quita Mapacta». A mano: borra `MAPACTA.html`, `MAPACTA.md`, la carpeta `.mapacta` y la línea de `AGENTS.md` y `CLAUDE.md`. Borra también los comentarios `@atlas`: si los dejas y conservas el plugin, el mapa volverá sin preguntarte.
-- **De tu cuenta:** quita el plugin en la misma página donde lo instalaste o, en Claude Code, con `/plugin`. Los proyectos donde ya se usó conservan sus archivos.
+</details>
 
-## Ayuda
+<details>
+<summary><strong>Privacy</strong></summary>
 
-Escribe en [Issues](https://github.com/Tamecdose/mapacta/issues), con una cuenta gratuita de GitHub, y cuenta qué le pediste a Claude y qué salió. No pegues claves ni datos privados: lo que escribas ahí lo ve cualquiera.
+The map generator runs wherever Claude works. It makes no network requests and writes only inside your project. Claude’s data settings still apply to files you share with it.
 
-Si programas y quieres ver cómo está hecho, empieza por [DESARROLLO.md](https://github.com/Tamecdose/mapacta/blob/main/DESARROLLO.md).
+The source scan skips hidden files such as `.env`, but it can read files listed in `.gitignore`.
 
-## Licencia
+</details>
 
-Apache 2.0, © 2026 los autores de Mapacta. Incluye TypeScript, de Microsoft, con la misma licencia.
+<details>
+<summary><strong>Troubleshooting and removal</strong></summary>
+
+| Problem | What to try |
+|---|---|
+| Empty map | Ask Claude to mark the main parts of the project and rebuild the map. |
+| Missing connections or warnings | Ask Claude to check the relevant code and review Mapacta’s warnings. |
+| `node: command not found` or an older Node.js version | Install Node.js 22 or later and restart Claude Code. Until then, Claude can still write notes. |
+| An existing `MAPACTA.md` or `MAPACTA.html` blocks generation | If you created that file, rename it and ask for the map again. |
+
+To remove the project files and notes, ask Claude to “Remove Mapacta from this project.” Save any decisions you want to keep before confirming. Uninstalling the plugin through **Plugins** or `/plugin` in Claude Code leaves existing project files in place.
+
+</details>
+
+[Report an issue](https://github.com/Tamecdose/mapacta/issues) · [Developer guide in Spanish](https://github.com/Tamecdose/mapacta/blob/main/DESARROLLO.md) · [Apache 2.0 license](LICENSE)
+
+Issues are public. Leave out private code and credentials.
+
+© 2026 Mapacta contributors. Includes TypeScript by Microsoft, also licensed under Apache 2.0.
