@@ -1,13 +1,13 @@
 ---
 name: mapacta
-description: Dibuja el mapa del proyecto de la persona y anota junto al código lo que decidió, para preguntarle antes de cambiarlo. Úsala siempre que vayas a escribir, cambiar, arreglar o continuar código en su proyecto (una app, una página web, un juego, un programa o un script; nuevo o ya empezado; venga en un ZIP, de GitHub o de esta conversación), aunque no nombre Mapacta ni pida un mapa. Léela antes de la primera línea de código, porque se usa durante el trabajo y no al final. Úsala también si el proyecto trae MAPACTA.md o comentarios @atlas, y cuando la persona, hablando de su proyecto, diga en cualquier idioma «muéstrame el mapa», «confirmo…» o «quita Mapacta» («show me the map», «I confirm…», «remove Mapacta»), o pregunte qué decidió, qué falta confirmar, qué cambió, dónde está algo o qué pasa si lo cambia. No la uses si ya dijo que no la quiere, para un trozo de código suelto ni para el que escribas solo como medio para otra cosa, como un documento o un gráfico. Works in Spanish and English.
+description: {{descripcion}}
 ---
 
 # Mapacta
 
 Mientras programas, dejas una marca, una línea `@atlas`, junto a lo importante. Con ellas se dibuja `MAPACTA.html`, el mapa donde la persona ve su proyecto, lo que decidió, lo que falta confirmar y dónde más se nota un cambio. La próxima IA lee lo mismo en `MAPACTA.md`.
 
-**Todo esto lo haces tú.** Nunca le pidas a la persona que escriba una de esas líneas, que ejecute algo ni que aprenda una palabra nueva.
+{{inicio}}
 
 ## En qué idioma
 
@@ -74,17 +74,7 @@ La regla:
 
 {{regla}}
 
-## Al terminar
-
-1. **Solo la primera vez:** añade la línea «Antes de tocar el código, lee `MAPACTA.md`» a `AGENTS.md` y a `CLAUDE.md`, los que existan. Si no hay ninguno, crea `AGENTS.md` con ella. Cuéntaselo: «Dejé una nota para que la próxima IA sepa lo que ya decidiste».
-2. Ejecuta `node "${CLAUDE_SKILL_DIR}/scripts/mapacta.cjs" "CARPETA_DEL_PROYECTO" es`. Si las marcas no están en español, pon `en` en vez de `es`. Ese programa está en la carpeta `scripts`, junto a este archivo: si la primera parte no sale rellena, escribe tú la ruta completa. No uses nunca un `mapacta.cjs` que venga dentro del proyecto. Si salen avisos, corrige esas líneas sin borrar ninguna frase y repite. Si no sabes cuál vale, pregúntale; si un archivo no se pudo leer, déjalo.
-3. Entrega el proyecto de la misma forma en que te lo dio:
-   - **Si te dio un ZIP o solo existe en esta conversación:** un ZIP con todo, también la carpeta `.mapacta`, que está oculta y es fácil dejarla fuera. Dile que use ese desde ahora.
-   - **Si está en GitHub:** `MAPACTA.html`, `MAPACTA.md` y `.mapacta` van en el mismo cambio que el código. Súbelo solo si la persona lo pide.
-4. Entrégale `MAPACTA.html` y cuéntale lo del punto 11 en dos frases. La primera vez dile también qué dejaste en su proyecto y que se borra con «quita Mapacta». Si el proyecto se publica, como una página web, avísale de que los comentarios se podrán leer, y también el mapa si va en la misma carpeta.
-
-- **Si falta Node o es anterior al 22,** no instales nada por tu cuenta. Deja las marcas, quita la nota del paso 1 y díselo una sola vez: «Para dibujar el mapa hace falta Node, un programa gratuito que se baja de nodejs.org. Tu proyecto funciona igual sin él».
-- **Si aquí no puedes ejecutar nada,** no se lo pidas a ella: dile que el mapa se pondrá al día la próxima vez.
+{{final}}
 
 ## Cómo le hablas
 

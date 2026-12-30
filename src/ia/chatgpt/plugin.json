@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mapacta",
+  "version": "0.1.0",
+  "description": "Map code, trace related changes, and keep project decisions with their reasons. Mapas y decisiones del proyecto en español e inglés.",
+  "author": {
+    "name": "Mapacta"
+  },
+  "homepage": "https://github.com/Tamecdose/mapacta",
+  "repository": "https://github.com/Tamecdose/mapacta",
+  "license": "Apache-2.0",
+  "keywords": [
+    "mapa",
+    "decisiones",
+    "documentación",
+    "map",
+    "decisions",
+    "documentation"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Mapacta",
+        "shortDescription": "Map code and track decisions",
+        "longDescription": "Explore how your project fits together. Mapacta records the reasons behind decisions, separates them from assumptions and identifies changes to review. It generates a browser map and a summary to continue in another chat. Generating files requires Node.js 22 or newer in the execution environment.\n\nExplora tu proyecto, revisa lo que decidiste y distingue lo que la IA supuso. Genera un mapa y un resumen para continuar en otra conversación. Para generar los archivos se necesita Node.js 22 o posterior en el entorno de ejecución.",
+        "developerName": "Mapacta",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://github.com/Tamecdose/mapacta",
+        "supportURL": "https://github.com/Tamecdose/mapacta/issues",
+        "defaultPrompt": [
+          "Muéstrame el mapa del proyecto adjunto y las decisiones que debo revisar.",
+          "Map the attached project and show me which decisions still need confirmation.",
+          "¿Qué podría verse afectado si cambio una regla de este proyecto?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

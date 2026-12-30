@@ -15,7 +15,8 @@ const HUERTA = {
   'riego.js': 'x();\n// @atlas! turnos.límite: máximo 2\nexport function regar() {\n  return 2;\n}\n',
 };
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
-const correr = (orden, argumentos, cwd) => execFileSync(orden, argumentos, { cwd, encoding: 'utf8' });
+const correr = (orden, argumentos, cwd) => (
+  execFileSync(orden, argumentos, { cwd, encoding: 'utf8', maxBuffer: 1e8 }));
 const node = (programa, cwd, ...mas) => correr(process.execPath, [programa, '.', ...mas], cwd);
 const leer = (raiz, ruta) => readFileSync(join(raiz, ruta), 'utf8');
 
@@ -25,6 +26,8 @@ after(() => rmSync(nuevo, { recursive: true, force: true }));
 correr(process.execPath, [join(RAIZ, 'herramientas/empaquetar.mjs'), nuevo]);
 const SKILL = join(nuevo, 'plugin/skills/mapacta');
 const MAPACTA = join(SKILL, 'scripts/mapacta.cjs');
+// Lo que hay dentro del ZIP de ChatGPT, en uno de sus archivos o en todos.
+const enChatgpt = (raiz, ...rutas) => correr('unzip', ['-p', 'descargas/mapacta-chatgpt.zip', ...rutas], raiz);
 
 /** Un proyecto por el que ya pasó la skill. */
 function proyectoConMapa(t, archivos = HUERTA) {
@@ -33,26 +36,40 @@ function proyectoConMapa(t, archivos = HUERTA) {
   return raiz;
 }
 
-test('plugin/ está al día: si falla, falta «npm run empaquetar»', () => {
+test('plugin/ y descargas/ están al día: si falla, falta «npm run empaquetar»', () => {
   const archivos = ['SKILL.md', 'scripts/mapacta.cjs'].map((ruta) => `plugin/skills/mapacta/${ruta}`);
   for (const ruta of [...archivos, 'plugin/README.md', 'plugin/README.es.md', 'plugin/LICENSE']) {
     assert.ok(leer(nuevo, ruta) === leer(RAIZ, ruta), ruta);
   }
-  const [ficha, paquete] = ['plugin/.claude-plugin/plugin.json', 'package.json'].map((ruta) => (
-    JSON.parse(leer(RAIZ, ruta))));
-  assert.deepEqual([ficha.name, ficha.version], [paquete.name, paquete.version]);
+  assert.ok(enChatgpt(nuevo) === enChatgpt(RAIZ), 'descargas/mapacta-chatgpt.zip');
+  const { name, version } = JSON.parse(leer(RAIZ, 'package.json'));
+  for (const texto of [leer(RAIZ, 'plugin/.claude-plugin/plugin.json'), enChatgpt(RAIZ, 'plugin.json')]) {
+    const ficha = JSON.parse(texto);
+    assert.deepEqual([ficha.name, ficha.version], [name, version]);
+  }
 });
 
-test('la skill tiene la forma que hace falta para instalarla, y la regla palabra por palabra', () => {
+test('cada paquete lleva lo suyo: la skill suelta y el plugin de ChatGPT, con el mismo programa', () => {
   assert.deepEqual(correr('unzip', ['-Z1', 'dist/mapacta.skill'], nuevo).trim().split('\n').sort(),
     ['mapacta/SKILL.md', 'mapacta/scripts/mapacta.cjs']);
-  assert.match(leer(SKILL, 'scripts/mapacta.cjs'), /TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION/);
-  const texto = leer(SKILL, 'SKILL.md');
-  const [, descripcion] = texto.match(/^---\nname: mapacta\ndescription: (.+)\n---\n/);
-  assert.ok(descripcion.length <= 1024);
-  // Los dos últimos signos cortan un texto sin comillas en YAML.
-  assert.doesNotMatch(descripcion, /claude|anthropic|[<>]|: | #/i);
-  assert.ok(texto.includes(`\n\n${leer(RAIZ, 'src/idiomas/es/regla.md').trim()}\n\n`));
+  assert.deepEqual(correr('unzip', ['-Z1', 'descargas/mapacta-chatgpt.zip'], nuevo).trim().split('\n').sort(),
+    ['LICENSE', 'assets/icon.png', 'plugin.json', 'skills/mapacta/SKILL.md', 'skills/mapacta/scripts/mapacta.cjs']);
+  const programa = leer(SKILL, 'scripts/mapacta.cjs');
+  assert.match(programa, /TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION/);
+  assert.ok(enChatgpt(nuevo, 'skills/mapacta/scripts/mapacta.cjs') === programa);
+});
+
+test('las instrucciones de cada IA se pueden instalar, están completas y traen la regla palabra por palabra', () => {
+  for (const texto of [leer(SKILL, 'SKILL.md'), enChatgpt(nuevo, 'skills/mapacta/SKILL.md')]) {
+    const [, descripcion] = texto.match(/^---\nname: mapacta\ndescription: (.+)\n---\n/);
+    assert.ok(descripcion.length <= 1024);
+    // Los dos últimos signos cortan un texto sin comillas en YAML.
+    assert.doesNotMatch(descripcion, /claude|anthropic|[<>]|: | #/i);
+    assert.ok(texto.includes(`\n\n${leer(RAIZ, 'src/idiomas/es/regla.md').trim()}\n\n`));
+    assert.doesNotMatch(texto, /\{\{|\}\}/);
+  }
+  // Esa variable solo la rellena Claude.
+  assert.doesNotMatch(enChatgpt(nuevo, 'skills/mapacta/SKILL.md'), /CLAUDE_SKILL_DIR/);
 });
 
 test('los ejemplos de las instrucciones se leen sin avisos: de ellos aprende la IA', (t) => {

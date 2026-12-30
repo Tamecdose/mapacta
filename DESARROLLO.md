@@ -6,7 +6,8 @@
 <!-- @atlas!: en español y en inglés -->
 <!-- @atlas!: un proyecto ya empezado sigue en su idioma -->
 <!-- @atlas!: si la persona habla un tercer idioma, los títulos y botones del mapa salen en inglés -->
-<!-- @atlas salidas.skill: lo que lee la IA que ayuda a la persona: cuándo usar Mapacta y cómo hablarle (src/SKILL.md) -->
+<!-- @atlas salidas.skill: lo que lee la IA que ayuda a la persona: cuándo usar Mapacta y cómo hablarle (src/SKILL.md, src/ia/) -->
+<!-- @atlas!: la gente también tiene que poder usarlo en ChatGPT -->
 <!-- @atlas tarea.cambiar-como-se-escribe-una-marca: revisar DESARROLLO.md, src/idiomas/es/regla.md, src/idiomas/en/regla.md, lector.marcas, lector.código y salidas.skill -->
 <!-- @atlas tarea.agregar-un-dato-al-mapa: revisar índice.construir, salidas.resumen, página.datos y página.panel -->
 <!-- @atlas tarea.cambiar-un-texto: revisar src/idiomas/es/ y src/idiomas/en/ -->
@@ -52,10 +53,11 @@ El nombre lleva un área y un nombre propio, y se escribe una sola vez. En otros
 | `src/textos.mjs` | Elige el idioma, limpia lo que Mapacta muestra y lee los textos que viajan con él |
 | `src/idiomas/` | Una carpeta por idioma: `pagina.js`, los textos de la página; `ia.mjs`, lo que lee la IA y los avisos, que también salen en la página; y `regla.md`, la regla de las marcas |
 | `src/mapacta.mjs` | El comando que los une |
-| `src/SKILL.md` | Lo que lee la IA que ayuda a la persona |
-| `herramientas/empaquetar.mjs` | Rellena `plugin/`, lo que se instala, y crea `dist/mapacta.skill`, la skill suelta |
+| `src/SKILL.md` | Lo que lee la IA que ayuda a la persona, sea cual sea |
+| `src/ia/` | Una carpeta por IA, `claude` y `chatgpt`, con lo que cambia en esas instrucciones. La de ChatGPT lleva también la ficha de su plugin |
+| `herramientas/empaquetar.mjs` | Rellena `plugin/`, lo que se instala en Claude, y crea `descargas/mapacta-chatgpt.zip`, lo que se instala en ChatGPT, y `dist/mapacta.skill`, la skill suelta |
 
-Lo que hay en `plugin/skills/`, y los README y la licencia de `plugin/`, se generan: no se editan a mano.
+Lo que hay en `plugin/skills/` y en `descargas/`, y los README y la licencia de `plugin/`, se generan: no se editan a mano.
 
 **Los textos:** ninguno se escribe dentro del código. Cada uno está en `src/idiomas/`, con el mismo nombre en todos los idiomas. Para añadir un idioma, copia la carpeta de otro, tradúcela, ponla en `src/textos.mjs` y nómbralo en `src/SKILL.md` y en los README. Las pruebas dicen si falta algún texto en la carpeta.
 
@@ -65,7 +67,7 @@ Hacen falta Node 22 o posterior y, para empaquetar y probar, `zip`, `unzip` y `g
 
 1. `npm install`
 2. `npm run empaquetar`, después de cambiar algo de `src/`, los README o la licencia.
-3. `npm test`, que también comprueba que `plugin/` está al día.
+3. `npm test`, que también comprueba que `plugin/` y `descargas/` están al día.
 
 **Límites del código de `src/` y `herramientas/`:** cada cosa se escribe una sola vez, ninguna función pasa de 25 líneas y toda la que tiene 10 o más lleva su comentario. Ningún archivo pasa de 400 líneas.
 

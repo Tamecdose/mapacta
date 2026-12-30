@@ -2,9 +2,9 @@
 
 **English** · [Español](README.es.md)
 
-**Mapacta is a free Claude plugin that turns the notes Claude leaves in your code into a searchable map and a summary for your next chat.** Open the map in your browser to find a feature, review the decisions behind it, and see what a change might affect.
+**Mapacta is a free plugin for Claude and ChatGPT. It turns the notes your AI leaves in your code into a searchable map and a summary for your next chat.** Open the map in your browser to find a feature, review the decisions behind it, and see what a change might affect.
 
-As Claude writes code, it records **what you decided** separately from **what it assumed**. If a request conflicts with a past decision, Mapacta prompts Claude to explain the original reason and ask before changing it. Claude can still work on the rest of your request. For example:
+As your AI writes code, it records **what you decided** separately from **what it assumed**. If a request conflicts with a past decision, Mapacta prompts the AI to explain the original reason and ask before changing it. It can still work on the rest of your request. For example:
 
 > **You:** Send at most one notification a day, so the app doesn’t get annoying.
 >
@@ -12,7 +12,7 @@ As Claude writes code, it records **what you decided** separately from **what it
 >
 > **You:** Notify people every time something changes.
 >
-> **Claude:** You chose one notification a day so the app wouldn’t get annoying. Do you want to change that?
+> **Your AI:** You chose one notification a day so the app wouldn’t get annoying. Do you want to change that?
 
 ![The map of a reminders app. The daily notification limit is selected, with the decision, the reason, what is left to confirm and what a change may affect.](https://raw.githubusercontent.com/Tamecdose/mapacta/main/imagenes/mapa.en.png)
 
@@ -34,11 +34,19 @@ Install [Node.js 22 or later](https://nodejs.org/) and enter this command in Cla
 
 If Claude asks to run `mapacta.cjs`, that’s the map generator included with the plugin.
 
+**ChatGPT on the web**
+
+1. Download [mapacta-chatgpt.zip](https://github.com/Tamecdose/mapacta/raw/main/descargas/mapacta-chatgpt.zip) and leave it zipped.
+2. Open [chatgpt.com/plugins](https://chatgpt.com/plugins), select **Add ZIP file** and choose it. Some accounts don’t have this option.
+3. In each new chat, type `@` and select **Mapacta**. Then attach your project as a ZIP or describe what you want to build.
+
+ChatGPT won’t update Mapacta by itself. When there’s a new version, download and add the ZIP again.
+
 ## Open your first map
 
-**Starting from scratch?** Describe what you want to build and why any constraints matter. Claude records those reasons as it writes the code.
+**Starting from scratch?** Describe what you want to build and why any constraints matter. Your AI records those reasons as it writes the code.
 
-**Already have a project?** Open it in Claude Code or upload the ZIP to Claude. You can start with this request.
+**Already have a project?** Open it in Claude Code or attach the ZIP to your chat. You can start with this request.
 
 > Show me a map of this project. What decisions have we recorded, and what still needs my input?
 
@@ -47,7 +55,7 @@ Open `MAPACTA.html` in your browser and search in your own words. The map is ava
 | In the map | What you can do |
 |---|---|
 | **What you decided** | Review a decision and the reason you gave. |
-| **To confirm** | Check Claude’s assumptions and tell it which ones you agree with. |
+| **To confirm** | Check what your AI assumed and tell it which parts you agree with. |
 | **What changed** | Find revised or removed decisions and code whose description may be out of date. |
 | **Connections** | Follow a change across the project. Select **Copy for my AI**, paste the text into your chat, and finish the request. |
 
@@ -68,24 +76,24 @@ Another assistant can read the summary without installing Mapacta. The next time
 <details>
 <summary><strong>What Mapacta adds to your project</strong></summary>
 
-On an existing project without Mapacta notes, Claude asks before adding anything unless you ask for the map yourself.
+On an existing project without Mapacta notes, your AI asks before adding anything unless you ask for the map yourself.
 
 | File or note | Purpose |
 |---|---|
 | `MAPACTA.html` | The interactive map you open in a browser. |
 | `MAPACTA.md` | A summary for the next assistant. |
 | `.mapacta/indice.json` | An index that lets Mapacta detect changes since the last update. |
-| `@atlas` comments in code and the README | Descriptions, decisions (`@atlas!`) and assumptions (`@atlas?`). Claude creates a README if needed. |
-| `AGENTS.md` and `CLAUDE.md` | Claude adds a line to each existing file pointing to `MAPACTA.md`. If neither exists, it creates `AGENTS.md`. |
+| `@atlas` comments in code and the README | Descriptions, decisions (`@atlas!`) and assumptions (`@atlas?`). Your AI creates a README if needed. |
+| `AGENTS.md` and `CLAUDE.md` | Your AI adds a line to each existing file pointing to `MAPACTA.md`. If neither exists, it creates `AGENTS.md`. |
 
-Claude uses part of your usage allowance to read the summary and write notes.
+Reading the summary and writing notes uses part of your usage allowance.
 
 </details>
 
 <details>
 <summary><strong>Privacy</strong></summary>
 
-The map generator runs wherever Claude works. It makes no network requests and writes only inside your project. Claude’s data settings still apply to files you share with it.
+The map generator runs wherever your AI works. It makes no network requests and writes only inside your project. Files you share with Claude or ChatGPT are still subject to the data settings of that account.
 
 The source scan skips hidden files such as `.env`, but it can read files listed in `.gitignore`.
 
@@ -96,12 +104,13 @@ The source scan skips hidden files such as `.env`, but it can read files listed 
 
 | Problem | What to try |
 |---|---|
-| Empty map | Ask Claude to mark the main parts of the project and rebuild the map. |
-| Missing connections or warnings | Ask Claude to check the relevant code and review Mapacta’s warnings. |
+| Empty map | Ask your AI to mark the main parts of the project and rebuild the map. |
+| Missing connections or warnings | Ask your AI to check the relevant code and review Mapacta’s warnings. |
 | `node: command not found` or an older Node.js version | Install Node.js 22 or later and restart Claude Code. Until then, Claude can still write notes. |
+| ChatGPT describes the map but gives you no files | Ask whether it could run the included generator and write files. It needs Node.js 22 or later in its own environment, so installing it on your computer won’t help. |
 | An existing `MAPACTA.md` or `MAPACTA.html` blocks generation | If you created that file, rename it and ask for the map again. |
 
-To remove the project files and notes, ask Claude to “Remove Mapacta from this project.” Save any decisions you want to keep before confirming. Uninstalling the plugin through **Plugins** or `/plugin` in Claude Code leaves existing project files in place.
+To remove the project files and notes, ask your AI to “Remove Mapacta from this project.” Save any decisions you want to keep before confirming. Uninstalling the plugin, from the page where you added it or with `/plugin` in Claude Code, leaves existing project files in place.
 
 </details>
 

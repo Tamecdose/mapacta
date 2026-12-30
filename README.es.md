@@ -2,9 +2,9 @@
 
 [English](README.md) · **Español**
 
-**Mapacta es un plugin gratuito para Claude. Con las anotaciones que Claude deja en tu código, crea un mapa interactivo y un resumen para tu próxima conversación.** Abre el mapa en el navegador para localizar una función, recordar por qué la diseñaste así y ver qué otras partes del proyecto dependen de ella.
+**Mapacta es un plugin gratuito para Claude y ChatGPT. Con las anotaciones que la IA deja en tu código, crea un mapa interactivo y un resumen para tu próxima conversación.** Abre el mapa en el navegador para localizar una función, recordar por qué la diseñaste así y ver qué otras partes del proyecto dependen de ella.
 
-Mientras escribe el código, Claude anota por separado **lo que decidiste tú** y **lo que supuso por su cuenta**. Si le pides algo que contradice una decisión anterior, Mapacta le indica que te recuerde el motivo y te pregunte antes de cambiarla. Mientras tanto, puede avanzar con el resto de tu pedido. Por ejemplo:
+Mientras escribe el código, la IA anota por separado **lo que decidiste tú** y **lo que supuso por su cuenta**. Si le pides algo que contradice una decisión anterior, Mapacta le indica que te recuerde el motivo y te pregunte antes de cambiarla. Mientras tanto, puede avanzar con el resto de tu pedido. Por ejemplo:
 
 > **Tú:** Que la app avise como máximo una vez al día, para no molestar.
 >
@@ -12,7 +12,7 @@ Mientras escribe el código, Claude anota por separado **lo que decidiste tú** 
 >
 > **Tú:** Avisa cada vez que haya un cambio.
 >
-> **Claude:** Elegiste un solo aviso al día para no molestar. ¿Quieres cambiarlo?
+> **Tu IA:** Elegiste un solo aviso al día para no molestar. ¿Quieres cambiarlo?
 
 ![El mapa de una app de recordatorios. Está elegido el límite de avisos al día, con la decisión, su motivo, lo que falta confirmar y dónde puede notarse un cambio.](https://raw.githubusercontent.com/Tamecdose/mapacta/main/imagenes/mapa.es.png)
 
@@ -34,11 +34,19 @@ Instala [Node.js 22 o posterior](https://nodejs.org/) y escribe este comando en 
 
 Si Claude pide permiso para ejecutar `mapacta.cjs`, ese es el generador de mapas que incluye el plugin.
 
+**ChatGPT en la web**
+
+1. Descarga [mapacta-chatgpt.zip](https://github.com/Tamecdose/mapacta/raw/main/descargas/mapacta-chatgpt.zip) y no lo descomprimas.
+2. Abre [chatgpt.com/plugins](https://chatgpt.com/plugins), elige **Add ZIP file** y selecciona ese archivo. Algunas cuentas no tienen esta opción.
+3. En cada chat nuevo, escribe `@` y elige **Mapacta**. Después adjunta tu proyecto en un ZIP o cuéntale qué quieres crear.
+
+ChatGPT no actualiza Mapacta por su cuenta. Cuando haya una versión nueva, descarga el ZIP y añádelo otra vez.
+
 ## Abre tu primer mapa
 
-**¿Empiezas desde cero?** Cuéntale a Claude qué quieres crear y por qué te importan ciertos requisitos. Claude anota esos motivos mientras escribe el código.
+**¿Empiezas desde cero?** Cuéntale a la IA qué quieres crear y por qué te importan ciertos requisitos. Ella anota esos motivos mientras escribe el código.
 
-**¿Ya tienes un proyecto?** Ábrelo en Claude Code o sube el ZIP a Claude. Puedes empezar con este mensaje.
+**¿Ya tienes un proyecto?** Ábrelo en Claude Code o adjunta el ZIP en tu chat. Puedes empezar con este mensaje.
 
 > Muéstrame el mapa de este proyecto. ¿Qué decisiones hemos anotado y qué me falta confirmar?
 
@@ -47,7 +55,7 @@ Abre `MAPACTA.html` en el navegador y busca con tus propias palabras. El mapa se
 | En el mapa | Qué puedes hacer |
 |---|---|
 | **Lo que decidiste** | Revisa una decisión y el motivo que diste. |
-| **Por confirmar** | Comprueba qué supuso Claude y dile en qué estás de acuerdo. |
+| **Por confirmar** | Comprueba qué supuso la IA y dile en qué estás de acuerdo. |
 | **Qué cambió** | Encuentra decisiones modificadas o eliminadas y partes del código cuya descripción podría estar desactualizada. |
 | **Conexiones** | Sigue el efecto de un cambio. Pulsa **Copiar para mi IA**, pega el texto en el chat y completa tu pedido. |
 
@@ -68,24 +76,24 @@ Otra IA puede leer el resumen sin tener Mapacta instalado. La próxima vez que t
 <details>
 <summary><strong>Qué añade Mapacta a tu proyecto</strong></summary>
 
-Si tu proyecto ya existe y aún no tiene anotaciones de Mapacta, Claude te pide permiso antes de añadirlas, salvo que tú le pidas el mapa.
+Si tu proyecto ya existe y aún no tiene anotaciones de Mapacta, la IA te pide permiso antes de añadirlas, salvo que tú le pidas el mapa.
 
 | Archivo o anotación | Para qué sirve |
 |---|---|
 | `MAPACTA.html` | El mapa interactivo que abres en el navegador. |
 | `MAPACTA.md` | El resumen para la próxima IA. |
 | `.mapacta/indice.json` | El índice que permite detectar cambios desde la última actualización. |
-| Comentarios `@atlas` en el código y en el README | Descripciones, decisiones (`@atlas!`) y supuestos (`@atlas?`). Claude crea el README si hace falta. |
-| `AGENTS.md` y `CLAUDE.md` | Claude añade a cada archivo existente una línea que indica leer `MAPACTA.md`. Si no existe ninguno, crea `AGENTS.md`. |
+| Comentarios `@atlas` en el código y en el README | Descripciones, decisiones (`@atlas!`) y supuestos (`@atlas?`). La IA crea el README si hace falta. |
+| `AGENTS.md` y `CLAUDE.md` | La IA añade a cada archivo existente una línea que indica leer `MAPACTA.md`. Si no existe ninguno, crea `AGENTS.md`. |
 
-Leer el resumen y escribir las anotaciones consume parte de tu cuota de uso de Claude.
+Leer el resumen y escribir las anotaciones consume parte de tu cuota de uso.
 
 </details>
 
 <details>
 <summary><strong>Privacidad</strong></summary>
 
-El generador del mapa se ejecuta donde trabaja Claude. Funciona sin conectarse a internet y solo escribe dentro del proyecto. Los archivos que compartas con Claude siguen sujetos a la configuración de datos de tu cuenta.
+El generador del mapa se ejecuta donde trabaja la IA. Funciona sin conectarse a internet y solo escribe dentro del proyecto. Los archivos que compartas con Claude o ChatGPT siguen sujetos a la configuración de datos de esa cuenta.
 
 Al analizar el código, Mapacta omite archivos ocultos como `.env`, pero puede leer archivos incluidos en `.gitignore`.
 
@@ -96,12 +104,13 @@ Al analizar el código, Mapacta omite archivos ocultos como `.env`, pero puede l
 
 | Problema | Qué puedes hacer |
 |---|---|
-| El mapa está vacío | Pide a Claude que marque las partes principales del proyecto y vuelva a generar el mapa. |
-| Faltan conexiones o aparecen avisos | Pide a Claude que revise el código correspondiente y los avisos de Mapacta. |
+| El mapa está vacío | Pide a la IA que marque las partes principales del proyecto y vuelva a generar el mapa. |
+| Faltan conexiones o aparecen avisos | Pide a la IA que revise el código correspondiente y los avisos de Mapacta. |
 | Aparece `node: command not found` o la versión de Node.js es antigua | Instala Node.js 22 o posterior y vuelve a abrir Claude Code. Mientras tanto, Claude puede seguir anotando el código. |
+| ChatGPT describe el mapa, pero no te da archivos | Pregúntale si pudo ejecutar el generador incluido y escribir archivos. Necesita Node.js 22 o posterior en su propio entorno, así que instalarlo en tu computador no sirve. |
 | Un archivo `MAPACTA.md` o `MAPACTA.html` impide generar el mapa | Si el archivo era tuyo, cámbiale el nombre y vuelve a pedir el mapa. |
 
-Para quitar los archivos y las anotaciones, dile a Claude «Quita Mapacta de este proyecto». Guarda las decisiones que quieras conservar antes de confirmar. Si desinstalas el plugin desde **Plugins** o con `/plugin` en Claude Code, los archivos de tus proyectos se conservan.
+Para quitar los archivos y las anotaciones, dile a la IA «Quita Mapacta de este proyecto». Guarda las decisiones que quieras conservar antes de confirmar. Si desinstalas el plugin, en la página donde lo añadiste o con `/plugin` en Claude Code, los archivos de tus proyectos se conservan.
 
 </details>
 

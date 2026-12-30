@@ -1,9 +1,9 @@
-// @atlas salidas.paquete: rellena plugin/, lo que se instala en Claude: el programa y sus instrucciones
+// @atlas salidas.paquete: prepara lo que se instala: plugin/ para Claude y un ZIP para ChatGPT
 // @atlas: el programa es un solo archivo, mapacta.cjs, y funciona sin instalar nada y sin internet
 
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { copyFileSync, mkdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 
 import { build } from 'esbuild';
 
@@ -16,26 +16,52 @@ const SKILL = 'plugin/skills/mapacta';
 const CABECERA = '#!/usr/bin/env node\n'
   + '/* Mapacta. Su código, legible, está en la carpeta src de su repositorio. Incluye TypeScript,\n'
   + '   (c) Microsoft Corporation, licencia Apache 2.0: está entera al final. */';
-const HUECO_DE_LA_REGLA = '{{regla}}';
+// Una fecha fija: así el mismo contenido da siempre el mismo ZIP, y Git no ve cambios donde no los hay.
+const FECHA = new Date('2026-01-01T00:00:00Z');
 // Lo que Mapacta lee del disco y empaquetado tiene que llevar dentro.
 const TEXTOS = [
   ...Object.keys(IDIOMAS).flatMap((idioma) => [`idiomas/${idioma}/pagina.js`, `idiomas/${idioma}/regla.md`]),
   ...PARTES.map((parte) => `pagina/${parte}`),
 ];
 
-/** Rellena plugin/ dentro de `destino` y deja también la skill suelta, para otras IA, en dist/mapacta.skill. */
+/** Prepara dentro de `destino` el plugin de Claude, la skill suelta para otras IA y el plugin de ChatGPT. */
 async function empaquetar(destino = RAIZ) {
   const skill = join(destino, SKILL);
   await crearPrograma(join(skill, 'scripts/mapacta.cjs'));
-  writeFileSync(join(skill, 'SKILL.md'), instrucciones());
+  writeFileSync(join(skill, 'SKILL.md'), instrucciones('claude'));
   for (const archivo of ['README.md', 'README.es.md', 'LICENSE']) {
     copyFileSync(join(RAIZ, archivo), join(destino, 'plugin', archivo));
   }
-  mkdirSync(join(destino, 'dist'), { recursive: true });
-  // Con «-FS» no queda nada de un mapacta.skill anterior.
-  execFileSync('zip', ['-q', '-X', '-D', '-r', '-FS', join(destino, 'dist/mapacta.skill'), 'mapacta'],
-    { cwd: join(skill, '..') });
+  comprimir(join(destino, 'dist/mapacta.skill'), join(skill, '..'), ['mapacta']);
+  empaquetarParaChatgpt(destino);
   return destino;
+}
+
+/** El plugin de ChatGPT lleva el mismo programa, con la ficha y las instrucciones que hacen falta allí. */
+function empaquetarParaChatgpt(destino) {
+  const plugin = join(destino, 'dist/chatgpt');
+  const archivos = {
+    'plugin.json': leerTexto('ia/chatgpt/plugin.json'),
+    LICENSE: readFileSync(join(RAIZ, 'LICENSE')),
+    'assets/icon.png': readFileSync(join(RAIZ, 'plugin/.claude-plugin/icon.png')),
+    'skills/mapacta/SKILL.md': instrucciones('chatgpt'),
+    'skills/mapacta/scripts/mapacta.cjs': readFileSync(join(destino, SKILL, 'scripts/mapacta.cjs')),
+  };
+  for (const [nombre, contenido] of Object.entries(archivos)) {
+    const ruta = join(plugin, nombre);
+    mkdirSync(dirname(ruta), { recursive: true });
+    writeFileSync(ruta, contenido);
+    utimesSync(ruta, FECHA, FECHA);
+  }
+  comprimir(join(destino, 'descargas/mapacta-chatgpt.zip'), plugin, Object.keys(archivos));
+}
+
+/** Crea el ZIP desde cero, para que no quede nada del anterior. */
+function comprimir(zip, carpeta, contenido) {
+  mkdirSync(dirname(zip), { recursive: true });
+  rmSync(zip, { force: true });
+  execFileSync('zip', ['-q', '-X', '-D', '-r', zip, ...contenido],
+    { cwd: carpeta, env: { ...process.env, TZ: 'UTC' } });
 }
 
 /** Junta Mapacta, sus textos y TypeScript con su licencia en un solo archivo. */
@@ -60,9 +86,10 @@ async function crearPrograma(ruta) {
   });
 }
 
-/** Lo que lee la IA, con la regla en su hueco: así la regla se escribe una sola vez. */
-function instrucciones() {
-  return leerTexto('SKILL.md').replace(HUECO_DE_LA_REGLA, () => leerTexto('idiomas/es/regla.md').trim());
+/** Lo que lee cada IA: lo común, con la regla y lo propio de esa IA en sus huecos. Así nada se escribe dos veces. */
+function instrucciones(ia) {
+  return leerTexto('SKILL.md').replace(/\{\{(\w+)\}\}/g, (_, hueco) => (
+    leerTexto(hueco === 'regla' ? 'idiomas/es/regla.md' : `ia/${ia}/${hueco}.md`).trim()));
 }
 
 /** La licencia, como un comentario: viaja dentro del programa y nadie la puede dejar atrás. */
